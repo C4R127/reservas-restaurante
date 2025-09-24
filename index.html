@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservas Restaurante - Sistema Avanzado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>🍽️ Restaurante Delícia</h1>
+    <p class="subtitle">Sistema de Reservas Online</p>
+  </header>
+
+  <!-- Pantalla de login -->
+  <div class="container login-container" id="loginScreen">
+    <h2 class="login-title">Iniciar Sesión</h2>
+    <div id="loginAlert"></div>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Usuario</label>
+        <input type="text" id="username" class="form-control" placeholder="Ingresa tu usuario" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" class="form-control" placeholder="Ingresa tu contraseña" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+    </form>
+    <div style="margin-top: 20px; padding: 15px; background: #e6fffa; border-radius: 10px; font-size: 14px; color: #2c7a7b;">
+      <strong>Credenciales de prueba:</strong><br>
+      Usuario: admin | Contraseña: 1234
+    </div>
+  </div>
+
+  <!-- Pantalla de inicio -->
+  <div class="container hidden" id="homeScreen">
+    <div class="nav-container">
+      <h2 class="welcome-text">¡Bienvenido al Sistema de Reservas! 👋</h2>
+      <button class="btn btn-secondary" onclick="mostrarSeccion('reservaForm')">📝 Nueva Reserva</button>
+      <button class="btn btn-secondary" onclick="mostrarSeccion('listaReservas')">📋 Mis Reservas</button>
+      <button class="btn btn-danger" onclick="logout()">🚪 Cerrar Sesión</button>
+    </div>
+
+    <!-- Formulario de reserva -->
+    <div id="reservaForm" class="hidden form-section fade-in">
+      <h3 class="form-title">✨ Nueva Reserva</h3>
+      <div id="reservaAlert"></div>
+      <form id="formReserva">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" class="form-control" placeholder="Tu nombre completo" required>
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" class="form-control" placeholder="Tu número de teléfono" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="personas">Número de personas</label>
+            <select id="personas" class="form-control" required>
+              <option value="">Seleccionar...</option>
+              <option value="1">1 persona</option>
+              <option value="2">2 personas</option>
+              <option value="3">3 personas</option>
+              <option value="4">4 personas</option>
+              <option value="5">5 personas</option>
+              <option value="6">6 personas</option>
+              <option value="7">7 personas</option>
+              <option value="8">8 personas</option>
+              <option value="9">9+ personas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mesa">Preferencia de mesa</label>
+            <select id="mesa" class="form-control">
+              <option value="sin-preferencia">Sin preferencia</option>
+              <option value="ventana">Mesa junto a ventana</option>
+              <option value="terraza">Mesa en terraza</option>
+              <option value="privada">Mesa privada</option>
+              <option value="barra">Barra del bar</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="hora">Hora</label>
+            <select id="hora" class="form-control" required>
+              <option value="">Seleccionar hora...</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="12:30">12:30 PM</option>
+              <option value="13:00">1:00 PM</option>
+              <option value="13:30">1:30 PM</option>
+              <option value="14:00">2:00 PM</option>
+              <option value="14:30">2:30 PM</option>
+              <option value="19:00">7:00 PM</option>
+              <option value="19:30">7:30 PM</option>
+              <option value="20:00">8:00 PM</option>
+              <option value="20:30">8:30 PM</option>
+              <option value="21:00">9:00 PM</option>
+              <option value="21:30">9:30 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group form-row-full">
+            <label for="comentarios">Comentarios especiales</label>
+            <textarea id="comentarios" class="form-control" placeholder="Alergias, ocasión especial, etc." rows="3"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">🍽️ Confirmar Reserva</button>
+      </form>
+    </div>
+
+    <!-- Lista de reservas -->
+    <div id="listaReservas" class="hidden form-section fade-in">
+      <h3 class="form-title">📋 Mis Reservas</h3>
+      <div id="reservasContainer" class="reservations-grid"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
